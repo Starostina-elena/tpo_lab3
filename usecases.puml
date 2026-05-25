@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+skinparam dpi 150
+
+actor "Пользователь" as User
+
+rectangle "mybibliography.ru" {
+  usecase UC01 as "UC01\nПоиск публикации"
+  usecase UC02 as "UC02\nКопирование источника"
+  usecase UC03 as "UC03\nСохранение записи в список литературы"
+  usecase UC04 as "UC04\nПросмотр личного кабинета"
+  usecase UC05 as "UC05\nКопирование списка литературы"
+  usecase UC06 as "UC06\nЗаказ услуги: подготовка списка литературы"
+  usecase UC06_Pay as "UC06_Payment\nОплата"
+  usecase UC07 as "UC07\nПереход на внешний ресурс помощи"
+  usecase UC08 as "UC08\nОформление ссылки"
+}
+
+User --> UC01
+User --> UC02
+User --> UC03
+User --> UC04
+User --> UC05
+User --> UC06
+User --> UC07
+User --> UC08
+
+UC06 --> UC06_Pay : <<include>>
+UC01 --> UC02 : <<extends>>
+UC03 --> UC05 : <<extends>>
+
+@enduml
